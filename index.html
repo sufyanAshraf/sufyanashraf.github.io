@@ -54,10 +54,52 @@ h2{font-size:2rem;font-weight:700;margin-bottom:24px}
 .demo h3{font-size:1.05rem;padding:12px 16px}
 footer{padding:56px 0 64px;color:var(--muted);font-size:.95rem}
 img{max-width:100%;height:auto;display:block}
+.proj{position:relative;display:flex;flex-direction:column;cursor:pointer}
+.proj:hover{border-color:var(--accent)}
+.proj.wide{grid-column:1/-1}
+.proj .tags{margin-bottom:14px}
+.open{margin-top:auto;align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);font:700 .95rem "Bricolage Grotesque",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.open::after{content:"";position:absolute;inset:0}
+.open:focus-visible,.close:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+dialog{width:min(760px,calc(100% - 32px));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(5,12,18,.7)}
+dialog[open]{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}html{scroll-behavior:auto}}
+html:has(dialog[open]){overflow:hidden}
+.box{padding:24px 28px}
+.close{float:right;margin-left:16px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:4px 14px;font:700 .9rem "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+dialog h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:20px 0 6px}
+dialog img{margin-top:16px;border-radius:6px}
+dialog .tags{margin-top:16px}
+nav{display:flex;gap:20px;padding-top:20px;font:700 .95rem "Bricolage Grotesque",system-ui,sans-serif}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+.box h3{font-size:1.9rem}
+.props{display:grid;grid-template-columns:80px 1fr;gap:8px;margin:20px 0;padding:14px 0;border-block:1px solid var(--line);font-size:.95rem}
+.props dt{color:var(--muted)}
+.props dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+#m-tags span{border:1px solid var(--line);border-radius:4px;padding:0 8px;font-size:.85rem}
+.flow{list-style:none;padding:0;margin:0}
+.flow li{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.flow li+li::before{content:"↓";flex-basis:100%;text-align:center;color:var(--accent);line-height:1.6}
+.flow div{flex:1 1 150px;border:2px solid var(--line);border-radius:8px;padding:8px 12px;text-align:center;font-size:.95rem;background:var(--bg)}
+.flow .fork div{border-style:dashed;border-color:var(--accent)}
+.flow b{display:block;font-family:"Bricolage Grotesque",sans-serif}
+.links button{font:700 1em "Bricolage Grotesque",sans-serif;background:none;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+.links button:hover{border-color:var(--accent)}
+.art{display:block;width:100%;height:auto;margin-bottom:16px;border-radius:6px;background:var(--bg);fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.art .a{stroke:var(--accent);stroke-width:3.5}
+.art .f{fill:var(--accent);stroke:none}
+#m-art .art{max-height:180px;clear:both}
+.close{margin-bottom:12px}
+a.repo{display:inline-block;margin-top:12px;background:var(--ink);color:var(--card);padding:8px 18px;border-radius:999px;text-decoration:none;font:700 .95rem "Bricolage Grotesque",system-ui,sans-serif}
+a.repo:hover{background:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
 <header>
   <h1>Sufyan Ashraf</h1>
   <p class="lede">ML/AI engineer with 4 years of experience. I build agentic AI systems, fine-tune LLMs, and ship computer vision and automation pipelines to production.</p>
@@ -65,6 +107,7 @@ img{max-width:100%;height:auto;display:block}
     <a href="https://github.com/sufyanAshraf">GitHub</a>
     <a href="https://www.linkedin.com/in/sufyan-ash/">LinkedIn</a>
     <a href="mailto:r.sufyanash@gmail.com">r.sufyanash@gmail.com</a>
+    <button type="button" id="copy" aria-live="polite">Copy email</button>
   </div>
   <!-- <div class="pipe" aria-label="Typical LLM pipeline I build">
     <ol>
@@ -84,34 +127,52 @@ img{max-width:100%;height:auto;display:block}
   <h2>Projects</h2>
   <div class="grid">
     <article class="proj">
-      <h3><a href="https://github.com/sufyanAshraf/RAG-Local-Business-Assistant">RAG Local Business Assistant</a></h3>
+      <svg class="art" viewBox="0 0 320 120" aria-hidden="true"><path class="" d="M20 100H300"/><rect class="" x="40" y="55" width="40" height="45" rx="6"/><rect class="" x="90" y="30" width="40" height="70" rx="6"/><rect class="" x="140" y="65" width="40" height="35" rx="6"/><circle class="" cx="228" cy="55" r="30"/><path class="a" d="M250 77L280 105"/><path class="a" d="M228 40c-14 0-14 18 0 32c14-14 14-32 0-32z"/><circle class="f" cx="228" cy="51" r="4"/></svg>
+      <h3>RAG Local Business Assistant</h3>
       <p>Assistant for hotels, spas and restaurants in Finland. Hybrid search over Pinecone, Groq for generation, and LangSmith for evaluation.</p>
       <div class="tags">FastAPI, Docker, Streamlit, Pinecone, Groq, LangSmith</div>
+      <button type="button" class="open" aria-haspopup="dialog">View details</button>
+      <template data-kind="Portfolio build of a client-style system"><h4>Overview</h4><p>Hotel staff ask about nearby hotels, spas and restaurants in plain language and get answers grounded in real business records. It reimplements a concierge assistant built for a hotel chain, using a public dataset from Finland.</p><img src="https://github.com/sufyanAshraf/RAG-Local-Business-Assistant/blob/main/marketing.gif?raw=true" alt="Assistant demo" loading="lazy"><h4>Workflow</h4><ol class="flow"><li><div>Staff type a guest’s question</div></li><li><div>One Groq call applies guardrails, detects the category and extracts filters</div></li><li class="fork"><div><b>Policy violation</b>Refused before retrieval</div><div><b>Allowed</b>Continues to search</div></li><li class="fork"><div><b>Dense search</b>Meaning, via Pinecone embeddings</div><div><b>BM25 search</b>Exact cities, services, dishes</div></li><li><div>Merge, deduplicate and rerank to the top 5</div></li><li><div>Grounded answer with distance, rating and services</div></li></ol><h4>Key features</h4><ul><li>The same metadata filters apply to both searches</li><li>Conversation history for follow-up questions</li><li>One LLM call for guardrails and parsing instead of two</li></ul><p><a class="repo" href="https://github.com/sufyanAshraf/RAG-Local-Business-Assistant" target="_blank" rel="noopener">View code on GitHub</a></p></template>
     </article>
     <article class="proj">
+      <svg class="art" viewBox="0 0 320 120" aria-hidden="true"><rect class="" x="30" y="20" width="130" height="36" rx="6"/><path class="" d="M45 38h90"/><rect class="a" x="60" y="66" width="130" height="36" rx="6"/><path class="" d="M75 84h90"/><path class="a" d="M200 60h35m-8-8l8 8l-8 8"/><circle class="" cx="268" cy="46" r="14"/><path class="" d="M244 94c0-34 48-34 48 0"/></svg>
       <h3>Customer support automation</h3>
       <p>RAG system with a QLoRA fine-tuned Deepseek, orchestrated in LangGraph. Automated 80%+ of incoming queries.</p>
-      <div class="tags">LangGraph, Pinecone, Deepseek, QLoRA</div>
+      <div class="tags">LangGraph, FastAPI, Pinecone, DeepSeek, QLoRA, SageMaker, Bedrock, LangSmith</div>
+      <button type="button" class="open" aria-haspopup="dialog">View details</button>
+      <template data-kind="Trading platform"><h4>Overview</h4><p>An agent for a trading platform that answers customers instantly, keeps context across a conversation, and hands over to a person when it can’t resolve the issue.</p><h4>Workflow</h4><ol class="flow"><li><div>Customer message reaches the FastAPI backend</div></li><li><div>LangGraph agent manages the dialogue</div></li><li><div>Retrieve knowledge from Pinecone</div></li><li><div>Fine-tuned DeepSeek model drafts the answer</div></li><li class="fork"><div><b>Resolved</b>Reply to the customer</div><div><b>Needs a person</b>Hand over with an AI summary and transcript</div></li><li><div>Create tickets for departments to complete</div></li></ol><h4>When it hands over</h4><ul><li>Retrieval confidence falls below the threshold</li><li>The customer repeats the same question in different words and 3 attempts fail</li><li>The conversation passes the message limit without a resolution</li></ul><p>Off-topic questions don’t count towards these limits.</p><h4>Model and deployment</h4><p>Fine-tuned with QLoRA on AWS SageMaker, deployed on Amazon Bedrock and monitored with LangSmith.</p><h4>Outcome</h4><p>Automated more than 80% of incoming queries.</p></template>
     </article>
     <article class="proj">
-      <h3><a href="https://github.com/sufyanAshraf/atlas">AI sales agent</a></h3>
-      <p>Managers ask sales questions in plain language. The agent writes the SQL, runs it and returns answers with dashboards.</p>
-      <div class="tags">CrewAI, OpenAI, NL-to-SQL, vector DB, SQL</div>
+      <svg class="art" viewBox="0 0 320 120" aria-hidden="true"><path class="" d="M40 35c0-16 80-16 80 0v50c0 16-80 16-80 0zM40 35c0 16 80 16 80 0M40 60c0 16 80 16 80 0"/><path class="a" d="M140 60h30m-8-8l8 8l-8 8"/><path class="" d="M190 100H295"/><rect class="" x="200" y="70" width="20" height="30" rx="6"/><rect class="" x="232" y="48" width="20" height="52" rx="6"/><rect class="a" x="264" y="24" width="20" height="76" rx="6"/></svg>
+      <h3>AI sales agent</h3>
+      <p>Managers ask sales questions in plain language. The agent writes the SQL, runs it and returns answers, charts or dashboards.</p>
+      <div class="tags">CrewAI, DeepSeek R1, NL-to-SQL, vector DB, SQL</div>
+      <button type="button" class="open" aria-haspopup="dialog">View details</button>
+      <template data-kind="Natural language to SQL"><h4>Overview</h4><p>Managers query their business database in plain English and get a written answer, a chart or an interactive dashboard.</p><h4>Workflow</h4><ol class="flow"><li><div>Question in plain English</div></li><li><div>Check the question, then search verified question and SQL pairs</div></li><li class="fork"><div><b>Match found</b>Reuse the verified SQL</div><div><b>No match</b>Fine-tuned DeepSeek R1 writes SQL</div></li><li><div>A separate LLM validates the SQL (up to 3 attempts, otherwise an error)</div></li><li><div>Run the query and interpret the results</div></li><li class="fork"><div><b>Text</b></div><div><b>Chart</b></div><div><b>Dashboard</b></div></li></ol><h4>Training data</h4><p>SQL queries from clients plus generated examples, each reviewed by hand, paired with questions and many variations of them.</p><p><a class="repo" href="https://github.com/sufyanAshraf/atlas" target="_blank" rel="noopener">View code on GitHub</a></p></template>
     </article>
     <article class="proj">
+      <svg class="art" viewBox="0 0 320 120" aria-hidden="true"><rect class="" x="50" y="15" width="75" height="92" rx="6"/><path class="" d="M62 35h50M62 50h50M62 65h35"/><rect class="" x="195" y="15" width="75" height="92" rx="6"/><path class="" d="M207 35h50M207 50h50M207 65h35"/><path class="a" d="M115 65C150 65 160 35 205 35"/><circle class="f" cx="115" cy="65" r="5"/><circle class="f" cx="205" cy="35" r="5"/></svg>
       <h3>Multi-agent paper reviewer</h3>
-      <p>Splits each reference into JSON, extracts the text that cites it, finds the cited paper online and checks that the meaning matches, then rates the paper.</p>
-      <div class="tags">Multi-agent, LLM, PDF parsing</div>
+      <p>Research project that checks citation consistency in papers. Under NDA.</p>
+      <div class="tags">Multi-agent, LLM, research</div>
+      <button type="button" class="open" aria-haspopup="dialog">View details</button>
+      <template data-kind="Research project, under NDA"><h4>Overview</h4><p>A multi-agent research system that checks whether a paper’s citations are consistent with the sources it references.</p><p>Details of the method are covered by an NDA.</p></template>
     </article>
     <article class="proj">
+      <svg class="art" viewBox="0 0 320 120" aria-hidden="true"><rect class="" x="125" y="8" width="70" height="106" rx="6"/><path class="a" d="M125 40l24 14l-6 18l22 12l-4 30M149 54l22-8"/><circle class="f" cx="178" cy="28" r="4"/><path class="" d="M100 30V12h20M220 30V12h-20M100 92v18h20M220 92v18h-20"/></svg>
       <h3>Screen defect detection</h3>
       <p>Computer vision service that flags defects on screens, deployed on AWS behind an API.</p>
-      <div class="tags">TensorFlow, OpenCV, FastAPI, AWS</div>
+      <div class="tags">Python, TensorFlow, OpenCV, FastAPI, AWS, SQL, NoSQL</div>
+      <button type="button" class="open" aria-haspopup="dialog">View details</button>
+      <template data-kind="Quality control for mobile devices"><h4>Overview</h4><p>Detects cracks, dots and lines on phone screens, as part of a diagnostic box for device inspection.</p><h4>Workflow</h4><ol class="flow"><li><div>Diagnostic box captures the screen</div></li><li><div>Sends the image to a REST API (FastAPI on AWS)</div></li><li><div>OpenCV preprocesses the image</div></li><li><div>TensorFlow model classifies defects</div></li><li><div>Defects are flagged back in real time</div></li></ol><h4>Outcome</h4><ul><li>Automated real-time detection of cracks, dots and lines</li><li>More accurate and consistent inspection</li><li>Less manual checking and higher testing throughput</li></ul></template>
     </article>
     <article class="proj">
-      <h3>US power stations Automation for PRC standard</h3>
-      <p>Build Automation for PRC standard that cut processing time from days to minutes.</p>
-      <div class="tags">Python, TensorFlow, OpenCV, OCR, Azure AI Vision, Docker, MS Power Automate</div>
+      <svg class="art" viewBox="0 0 320 120" aria-hidden="true"><path class="" d="M70 110L100 15L130 110M80 80h40M89 50h22M65 32h70M80 80l31-30M120 80L89 50"/><path class="a" d="M140 45h45v35h40"/><rect class="" x="225" y="65" width="55" height="30" rx="6"/><circle class="f" cx="185" cy="45" r="5"/><path class="a" d="M240 80l9 8l17-17"/></svg>
+      <h3>PRC compliance automation for US power stations</h3>
+      <p>Compliance verification cut from 24 hours to about 1 minute. Under NDA.</p>
+      <div class="tags">Azure Durable Functions, Azure ML, PyTorch, OpenCV, Microsoft OCR, Power Automate, Blob Storage</div>
+      <button type="button" class="open" aria-haspopup="dialog">View details</button>
+      <template data-kind="Under NDA, high-level summary only"><h4>Overview</h4><p>Automated compliance checks of US power station diagrams against PRC (Protection and Control) standards. Client data and full project details are confidential.</p><h4>Workflow</h4><ol class="flow"><li><div>Securely retrieve the diagram</div></li><li><div>Detect electrical components with custom-trained models</div></li><li><div>Read text with OCR and check connections</div></li><li><div>Validate against PRC standards and flag failed or missing ports</div></li><li><div>Generate and deliver the compliance report</div></li></ol><h4>Challenges solved</h4><ul><li>Often only one diagram per station, so data augmentation expanded the training set</li><li>Components from different manufacturers, so models had to generalize</li><li>Confidential data is deleted after processing</li><li>Azure Durable Functions fan-out/fan-in runs the work in parallel</li></ul><h4>Outcome</h4><p>Verification went from 24 hours of manual work to about 1 minute.</p></template>
     </article>
   </div>
 </section>
@@ -157,5 +218,34 @@ img{max-width:100%;height:auto;display:block}
 
 <footer>© Sufyan Ashraf</footer>
 </div>
+<dialog id="modal" aria-labelledby="m-title"><div class="box">
+  <button type="button" class="close">Close</button>
+  <div id="m-art"></div><h3 id="m-title"></h3><div id="m-repo"></div><dl class="props"><dt>Project</dt><dd id="m-kind"></dd><dt>Tools</dt><dd id="m-tags"></dd></dl><div id="m-body"></div>
+</div></dialog>
+<script>
+const modal=document.getElementById('modal'),$=id=>document.getElementById(id);
+document.querySelectorAll('.proj .open').forEach(b=>b.onclick=()=>{
+  const p=b.closest('.proj');
+  $('m-title').textContent=p.querySelector('h3').textContent;
+  const t=p.querySelector('template');
+  $('m-body').replaceChildren(t.content.cloneNode(true));
+  $('m-kind').textContent=t.dataset.kind;
+  $('m-art').replaceChildren(p.querySelector('.art').cloneNode(true));
+  const repo=$('m-body').querySelector('a.repo');
+  $('m-repo').replaceChildren();
+  if(repo){repo.parentElement.remove();$('m-repo').append(repo)}
+  $('m-tags').replaceChildren(...p.querySelector('.tags').textContent.split(', ').map(x=>Object.assign(document.createElement('span'),{textContent:x})));
+  modal.showModal();
+  modal.scrollTop=0;
+});
+modal.querySelector('.close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const copy=$('copy');
+copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText('r.sufyanash@gmail.com');copy.textContent='Email copied'}
+  catch(e){copy.textContent='Copy failed, select the address'}
+  setTimeout(()=>copy.textContent='Copy email',2000);
+};
+</script>
 </body>
 </html>
